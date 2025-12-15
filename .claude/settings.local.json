@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec:*)",
+      "Bash(kubectl get:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(tree:*)",
+      "Bash(uv lock:*)",
+      "Bash(uv sync:*)",
+      "Bash(uv export:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

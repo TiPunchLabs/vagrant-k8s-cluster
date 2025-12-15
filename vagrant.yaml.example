@@ -1,0 +1,52 @@
+# =============================================================================
+# Configuration du Cluster Kubernetes Vagrant
+# =============================================================================
+# Copiez ce fichier en 'vagrant.yaml' pour personnaliser votre cluster.
+# Les valeurs ci-dessous sont les valeurs par defaut.
+# =============================================================================
+
+# Configuration globale du cluster
+cluster:
+  # Box Vagrant a utiliser (boxes officielles Bento recommandees)
+  box: "bento/ubuntu-24.04"
+  # Verification des mises a jour de la box
+  box_check_update: true
+  # Prefixe reseau pour les IPs des noeuds
+  network_prefix: "192.168.122"
+  # Nom du reseau libvirt
+  libvirt_network: "default"
+
+# Configuration du noeud Control Plane
+controlplan:
+  hostname: "k8s-controlplan"
+  ip_suffix: 70          # IP finale: network_prefix.ip_suffix (192.168.122.70)
+  memory: 6144           # RAM en Mo
+  cpus: 3                # Nombre de CPUs
+
+# Configuration des noeuds Workers
+workers:
+  - hostname: "k8s-node1"
+    ip_suffix: 71
+    memory: 4096
+    cpus: 3
+  - hostname: "k8s-node2"
+    ip_suffix: 72
+    memory: 4096
+    cpus: 3
+
+# Configuration Ansible
+ansible:
+  playbook: "playbook.yml"
+  # Verbosity: "" (normal), "-v", "-vv", "-vvv"
+  verbose: ""
+
+# Configuration avancee (optionnel)
+advanced:
+  # Timeout de demarrage en secondes
+  boot_timeout: 600
+  # Timeout d'arret gracieux en secondes
+  graceful_halt_timeout: 120
+  # Activer le forwarding de l'agent SSH
+  ssh_forward_agent: true
+  # Activer la virtualisation imbriquee (nested)
+  nested_virtualization: true

@@ -1,0 +1,23 @@
+[project]
+name = "vagrant-k8s-cluster"
+version = "1.0.0"
+description = "Cluster Kubernetes local multi-noeuds avec Vagrant, Ansible et kubeadm"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Xavier GUERET", email = "xavier@gueret.dev" }]
+keywords = ["kubernetes", "vagrant", "ansible", "kubeadm", "k8s", "devops"]
+
+dependencies = [
+    "ansible>=2.14",
+    "ansible-lint>=25.0",
+    "pre-commit>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/TiPunchLabs/vagrant-k8s-cluster"
+Repository = "https://github.com/TiPunchLabs/vagrant-k8s-cluster.git"
+Issues = "https://github.com/TiPunchLabs/vagrant-k8s-cluster/issues"
+
+[dependency-groups]
+dev = []
