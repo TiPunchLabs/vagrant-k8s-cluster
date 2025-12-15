@@ -22,10 +22,14 @@ Fournir une solution **clé en main** pour déployer un cluster Kubernetes local
 ### III. Qualité du Code (NON-NÉGOCIABLE)
 
 - **Pre-commit hooks obligatoires** avant tout commit :
-  - `ansible-lint` pour valider les playbooks
-  - `yamllint` pour le formatage YAML
+  - `ansible-lint` (local via `uv run`) pour valider les playbooks
+  - `yamllint` pour le formatage YAML (config compatible ansible-lint)
   - `shellcheck` et `shfmt` pour les scripts shell
   - `terraform_fmt/validate/tflint` pour Terraform
+- **Configuration ansible-lint** (`.ansible-lint`) :
+  - Règles désactivées : `no-changed-when`, `line-length`, `var-naming[no-role-prefix]`
+  - Chemins exclus : `.cache/`, `.venv/`, `complements/`
+- **Configuration yamllint** (`.yamllint`) compatible avec ansible-lint
 - Aucun commit ne doit contenir de clés privées (hook `detect-private-key`)
 - Tous les fichiers YAML doivent commencer par `---`
 
@@ -177,4 +181,4 @@ vagrant provision --debug
 - Les PRs doivent respecter les hooks pre-commit
 - La complexité ajoutée doit être justifiée
 
-**Version**: 1.2.0 | **Ratified**: 2025-12-14 | **Last Amended**: 2025-12-14 | **Author**: Xavier GUERET
+**Version**: 1.2.1 | **Ratified**: 2025-12-14 | **Last Amended**: 2025-12-14 | **Author**: Xavier GUERET

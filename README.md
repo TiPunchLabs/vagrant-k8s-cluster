@@ -291,6 +291,17 @@ kubectl describe node k8s-controlplan
 kubectl get events --sort-by='.lastTimestamp'
 ```
 
+#### 4. Problemes pre-commit / ansible-lint
+
+```bash
+# Nettoyer le cache pre-commit (resout les problemes de compatibilite)
+uv run pre-commit clean
+uv run pre-commit install --install-hooks
+
+# Tester un hook specifique
+uv run pre-commit run ansible-lint --all-files
+```
+
 ### Logs détaillés
 
 ```bash

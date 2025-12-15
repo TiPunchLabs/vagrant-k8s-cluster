@@ -7,7 +7,9 @@
       "Bash(tree:*)",
       "Bash(uv lock:*)",
       "Bash(uv sync:*)",
-      "Bash(uv export:*)"
+      "Bash(uv export:*)",
+      "Bash(pre-commit clean:*)",
+      "Bash(uv run pre-commit:*)"
     ],
     "deny": [],
     "ask": []

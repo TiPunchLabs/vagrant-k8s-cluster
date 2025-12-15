@@ -1,3 +1,18 @@
+---
+# Ansible-lint configuration
+# See: https://docs.ansible.com/projects/lint/configuring/
+
 skip_list:
   - no-changed-when
   - line-length
+  - var-naming[no-role-prefix]  # Style preference - register vars don't need role prefix
+
+# Exclude paths
+exclude_paths:
+  - .cache/
+  - .venv/
+  - complements/
+
+# Warn only (don't fail) on these rules
+warn_list:
+  - experimental

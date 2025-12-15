@@ -40,12 +40,22 @@ repos:
         files: \.(yml|yaml)$
         stages: [pre-commit]
 
-  - repo: https://github.com/ansible/ansible-lint
-    rev: v25.1.1
+  - repo: local
     hooks:
       - id: ansible-lint
-        additional_dependencies:
-          - jmespath
+        name: Ansible Lint
+        entry: uv run ansible-lint --force-color
+        language: system
+        files: \.(yml|yaml)$
+        exclude: >
+          (?x)^(
+            .pre-commit-config.yaml|
+            .yamllint|
+            .ansible-lint|
+            vagrant.yaml.example|
+            complements/.*
+          )$
+        pass_filenames: false
 
   - repo: https://github.com/antonbabenko/pre-commit-terraform
     rev: v1.99.0
