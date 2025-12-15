@@ -384,3 +384,7 @@ Pour modifier la configuration :
 ## ✨ Contributing
 
 Contributions are welcome! Please feel free to submit a [Pull Request](https://github.com/xgueret/vagrant-k8s-cluster/pulls).
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
